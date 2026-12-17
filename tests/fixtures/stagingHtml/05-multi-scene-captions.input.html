@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>fixture-05-multi-scene-captions</title>
+  <style>body { margin: 0; background: #000; }</style>
+</head>
+<body>
+  <video id="master" muted playsinline preload="auto" src="./footage.mp4" autoplay loop></video>
+  <section class="scene scene-1" data-scene-index="1" data-comp="solo" data-fv="default">
+    <div class="pane pane-1" data-pane-bg="show-through"></div>
+  </section>
+  <section class="scene scene-2" data-scene-index="2" data-comp="solo" data-fv="default">
+    <div class="pane pane-1" data-pane-bg="show-through">
+      <div class="card">Headline text here</div>
+    </div>
+  </section>
+  <section class="scene scene-3" data-scene-index="3" data-comp="solo" data-fv="default">
+    <div class="pane pane-1" data-pane-bg="show-through"></div>
+  </section>
+  <section class="scene scene-4" data-scene-index="4" data-comp="split_vertical" data-fv="default">
+    <div class="pane pane-1" data-pane-bg="show-through">
+      <video class="pane-media" src="./footage.mp4" muted playsinline preload="auto" autoplay loop></video>
+    </div>
+    <div class="pane pane-2" data-pane-bg="show-through"></div>
+  </section>
+  <section class="scene scene-5" data-scene-index="5" data-comp="solo" data-fv="default">
+    <div class="pane pane-1" data-pane-bg="show-through"></div>
+  </section>
+</body>
+</html>

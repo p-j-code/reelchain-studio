@@ -1,0 +1,36 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "comment": [
+    "Cross-origin isolation headers, required for SharedArrayBuffer,",
+    "which ffmpeg.wasm needs for its multi-threaded core. Without",
+    "these, the in-browser MP4 transcode introduced in v0.11 falls",
+    "back to disabled (the UI hides the MP4 button gracefully and",
+    "the WebM path still works). If you don't deploy to Vercel,",
+    "this file is harmless — replicate the same two response headers",
+    "on whichever host you use (Netlify _headers, nginx, Cloudflare",
+    "Pages _headers, etc.).",
+    "",
+    "Trade-off: enabling COEP: require-corp means cross-origin",
+    "iframes/images/scripts must opt in via CORP or CORS headers.",
+    "Reelchain's iframe preview is same-origin (srcDoc), assets are",
+    "blob: URLs, and the ffmpeg core is loaded as blob: URLs too via",
+    "toBlobURL — none of those are affected. If you later add a",
+    "third-party embed (e.g. YouTube, Vimeo), it will break under",
+    "these headers unless that embed serves the right CORP/CORS."
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Cross-Origin-Embedder-Policy",
+          "value": "require-corp"
+        }
+      ]
+    }
+  ]
+}

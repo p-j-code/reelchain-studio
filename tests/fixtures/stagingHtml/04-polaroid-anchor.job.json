@@ -1,0 +1,19 @@
+{
+  "reelId": "fixture-04-polaroid-anchor",
+  "durationSec": 6,
+  "fps": 30,
+  "masterVideoUrl": "/tmp/fake-master.mp4",
+  "assetManifest": [
+    { "uploadIndex": 0, "stagePath": "./assets/scene-3-secondary.jpg", "kind": "polaroid_image" }
+  ],
+  "assetUploadPaths": [
+    "/tmp/fake-polaroid-0.jpg"
+  ],
+  "polaroidPathMap": {
+    "piece_xyz/scene-3-secondary-polaroid-image": "./assets/scene-3-secondary.jpg"
+  },
+  "captionBake": null,
+  "scenesMeta": [
+    { "index": 3, "startSec": 0, "endSec": 6 }
+  ]
+}

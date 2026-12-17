@@ -1,0 +1,40 @@
+node_modules/
+dist/
+build/
+.cache/
+.vite/
+.turbo/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Editor
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+
+# Bun
+bun.lockb
+
+# Misc
+coverage/
+*.tsbuildinfo
+
+# Added by orchestrator migrate-git
+Thumbs.db
+.vscode/
+.next/
+
+# Export worker runtime output
+apps/export-worker/exports/

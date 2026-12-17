@@ -1,0 +1,20 @@
+/* Design tokens.
+ *
+ * Every color used in the app must reference one of these variables.
+ * Tailwind classes like `bg-ink` / `text-gold` resolve via tailwind.config.js.
+ *
+ * To white-label later (Studio tier feature), override these on a wrapper
+ * <div data-brand="acme"> via [data-brand="acme"] { --ink: ...; ... }.
+ */
+:root {
+  --ink: #0a0a0a;
+  --bone: #faf7f0;
+  --gold: #e8b41b;
+  --gold-deep: #b8860b;
+  --gold-glow: #ffd96b;
+  --alert: #e63946;
+
+  /* Composite tokens */
+  --shadow-hard: 6px 6px 0 var(--ink);
+  --shadow-hard-sm: 3px 3px 0 var(--ink);
+}

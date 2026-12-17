@@ -1,0 +1,97 @@
+{
+  "id": "piece_b0_test_one",
+  "createdAt": "2026-04-12T11:30:00.000Z",
+  "updatedAt": "2026-04-14T14:08:00.000Z",
+  "rendererFormatVersion": "v29",
+  "captionEngineV2": true,
+  "pipelineStage": "assemble",
+  "research": {
+    "topic": "B0 vault round-trip — piece one",
+    "sources": [],
+    "synthesis": ""
+  },
+  "ideation": {
+    "angles": [],
+    "selectedAngleId": null
+  },
+  "brief": {
+    "targetDurationSec": 30,
+    "primaryPlatform": "instagram",
+    "pillarId": "gold-gyan",
+    "audienceNote": "",
+    "toneNote": ""
+  },
+  "hook": {
+    "templateId": "",
+    "text": "",
+    "score": 0,
+    "scoreReady": false
+  },
+  "script": {
+    "lines": [],
+    "totalDurationSec": 0
+  },
+  "storyboard": {
+    "scenes": [
+      {
+        "id": "s1",
+        "index": 0,
+        "treatment": "asset_first",
+        "voice": "Welcome — here's what changed this quarter.",
+        "visualBrief": "Photograph of the showroom counter.",
+        "durationSec": 6,
+        "outTransition": null,
+        "assetKind": "stock",
+        "composition": "solo",
+        "primary": {
+          "kind": "stock_image",
+          "imageRef": "piece_b0_test_one/scene-s1-primary",
+          "fileMeta": {
+            "mimeType": "image/jpeg",
+            "ext": "jpg"
+          },
+          "objectFit": "cover"
+        }
+      },
+      {
+        "id": "s2",
+        "index": 1,
+        "treatment": "asset_first",
+        "voice": "Three numbers tell the whole story.",
+        "visualBrief": "Stat trio over the talking-head.",
+        "durationSec": 8,
+        "outTransition": null,
+        "assetKind": "stock",
+        "composition": "split_horizontal",
+        "primary": {
+          "kind": "css_animation",
+          "cssAnimationId": "ai_b0test1234ab",
+          "cssAnimationProps": {
+            "headline": "Quarter at a glance",
+            "stat1Value": "1.2L",
+            "stat1Label": "PIECES SHIPPED",
+            "stat2Value": "94%",
+            "stat2Label": "ON-TIME RATE",
+            "stat3Value": "₹18Cr",
+            "stat3Label": "GROSS REVENUE"
+          }
+        },
+        "secondary": {
+          "kind": "stock_image",
+          "imageRef": "piece_b0_test_one/scene-s2-secondary",
+          "fileMeta": {
+            "mimeType": "image/jpeg",
+            "ext": "jpg"
+          },
+          "objectFit": "cover"
+        }
+      }
+    ]
+  },
+  "masterFootage": {
+    "fileRef": "piece_b0_test_one/master",
+    "durationSec": 14
+  },
+  "label": "B0 round-trip piece one",
+  "sfx": []
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "ai_b0test1234ab",
+  "label": "B0 stat trio",
+  "description": "B0 fixture: slide-stat-trio shape with rewritten id and selectors. Used by contract and vault smokes.",
+  "generatedAt": "2026-04-10T10:00:00.000Z",
+  "generatedBy": "manual_paste",
+  "promptHash": "b0a1b2c3d4ef",
+  "category": "ai-generated",
+  "supportedLooks": ["editorial"],
+  "formatVersions": ["v29"],
+  "props": {
+    "schema": [
+      {
+        "name": "headline",
+        "type": "string",
+        "required": true,
+        "maxLen": 40,
+        "minLen": 1
+      },
+      {
+        "name": "stat1Value",
+        "type": "string",
+        "required": true,
+        "maxLen": 8,
+        "minLen": 1
+      },
+      {
+        "name": "stat1Label",
+        "type": "string",
+        "required": true,
+        "maxLen": 18,
+        "minLen": 1
+      },
+      {
+        "name": "stat2Value",
+        "type": "string",
+        "required": true,
+        "maxLen": 8,
+        "minLen": 1
+      },
+      {
+        "name": "stat2Label",
+        "type": "string",
+        "required": true,
+        "maxLen": 18,
+        "minLen": 1
+      },
+      {
+        "name": "stat3Value",
+        "type": "string",
+        "required": true,
+        "maxLen": 8,
+        "minLen": 1
+      },
+      {
+        "name": "stat3Label",
+        "type": "string",
+        "required": true,
+        "maxLen": 18,
+        "minLen": 1
+      }
+    ],
+    "default": {
+      "headline": "Quarter at a glance",
+      "stat1Value": "1.2L",
+      "stat1Label": "PIECES SHIPPED",
+      "stat2Value": "94%",
+      "stat2Label": "ON-TIME RATE",
+      "stat3Value": "₹18Cr",
+      "stat3Label": "GROSS REVENUE"
+    }
+  },
+  "html": "<div class=\"sst-root\"><h2 class=\"sst-headline\">{{headline}}</h2><ul class=\"sst-grid\"><li class=\"sst-card\"><span class=\"sst-bar\"></span><span class=\"sst-value\">{{stat1Value}}</span><span class=\"sst-label\">{{stat1Label}}</span></li><li class=\"sst-card\"><span class=\"sst-bar\"></span><span class=\"sst-value\">{{stat2Value}}</span><span class=\"sst-label\">{{stat2Label}}</span></li><li class=\"sst-card\"><span class=\"sst-bar\"></span><span class=\"sst-value\">{{stat3Value}}</span><span class=\"sst-label\">{{stat3Label}}</span></li></ul></div>",
+  "css": "[data-anim-id=\"ai_b0test1234ab\"] .sst-root { width: 100%; height: 100%; padding: 6%; display: flex; flex-direction: column; justify-content: center; gap: 2.5rem; color: var(--bone); background: transparent; }\n[data-anim-id=\"ai_b0test1234ab\"] .sst-headline { font-family: var(--font-display); font-weight: 800; font-size: 2.4rem; line-height: 1.1; letter-spacing: 0.01em; margin: 0; color: var(--bone); }\n[data-anim-id=\"ai_b0test1234ab\"] .sst-grid { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: row; gap: 1.25rem; }\n[data-anim-id=\"ai_b0test1234ab\"] .sst-card { flex: 1 1 0; display: flex; flex-direction: column; gap: 0.75rem; padding: 1.5rem 1rem; border: 1px solid var(--bone); border-radius: 0.5rem; background: transparent; opacity: 0; transform: translateY(2rem); animation-name: ai-b0test1234ab-rise; animation-duration: 0.6s; animation-timing-function: ease-out; animation-fill-mode: forwards; animation-iteration-count: 1; }\n[data-anim-id=\"ai_b0test1234ab\"] .sst-card:nth-child(1) { animation-delay: 0s; }\n[data-anim-id=\"ai_b0test1234ab\"] .sst-card:nth-child(2) { animation-delay: 0.15s; }\n[data-anim-id=\"ai_b0test1234ab\"] .sst-card:nth-child(3) { animation-delay: 0.3s; }\n[data-anim-id=\"ai_b0test1234ab\"] .sst-bar { display: block; width: 2.5rem; height: 0.25rem; background: var(--gold); border-radius: 0.125rem; }\n[data-anim-id=\"ai_b0test1234ab\"] .sst-value { font-family: var(--font-display); font-weight: 800; font-size: 3.2rem; line-height: 1; color: var(--gold); }\n[data-anim-id=\"ai_b0test1234ab\"] .sst-label { font-family: var(--font-body); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bone); }\n@keyframes ai-b0test1234ab-rise { from { opacity: 0; transform: translateY(2rem); } to { opacity: 1; transform: translateY(0); } }"
+}

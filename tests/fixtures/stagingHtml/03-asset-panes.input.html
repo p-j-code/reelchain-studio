@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>fixture-03-asset-panes</title>
+  <style>body { margin: 0; background: #000; }</style>
+</head>
+<body>
+  <video id="master" muted playsinline preload="auto" src="./footage.mp4" autoplay loop></video>
+  <section class="scene scene-1" data-scene-index="1" data-comp="split_vertical" data-fv="default">
+    <div class="pane pane-1" data-pane-bg="show-through">
+      <img class="pane-media" src="./assets/scene-1-primary.jpg" alt="">
+    </div>
+    <div class="pane pane-2" data-pane-bg="show-through">
+      <video class="pane-media" src="./footage.mp4" muted playsinline preload="auto" autoplay loop></video>
+    </div>
+  </section>
+  <section class="scene scene-2" data-scene-index="2" data-comp="split_horizontal" data-fv="default">
+    <div class="pane pane-1" data-pane-bg="show-through">
+      <img class="pane-media" src="./assets/scene-2-primary.png" alt="">
+    </div>
+    <div class="pane pane-2" data-pane-bg="show-through">
+      <img class="pane-media" src="./assets/scene-2-secondary.webp" alt="">
+    </div>
+  </section>
+</body>
+</html>

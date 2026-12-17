@@ -1,0 +1,8 @@
+# Generated output from buildComparison.mjs.
+#
+# These HTML files are reproducible from any commit by running
+# `node --experimental-strip-types tools/comparison-harness/buildComparison.mjs`.
+# Checking them in would create unnecessary churn on every renderer
+# change. They live on disk for the developer who ran the harness;
+# the next developer regenerates from source.
+output/

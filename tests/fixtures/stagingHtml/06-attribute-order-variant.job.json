@@ -1,0 +1,13 @@
+{
+  "reelId": "fixture-06-attribute-order-variant",
+  "durationSec": 12,
+  "fps": 30,
+  "masterVideoUrl": "/tmp/fake-master.mp4",
+  "assetManifest": [],
+  "assetUploadPaths": [],
+  "polaroidPathMap": {},
+  "captionBake": null,
+  "scenesMeta": [
+    { "index": 1, "startSec": 0, "endSec": 12 }
+  ]
+}

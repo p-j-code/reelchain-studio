@@ -1,0 +1,58 @@
+{
+  "id": "piece_b0_test_two",
+  "createdAt": "2026-04-13T09:00:00.000Z",
+  "updatedAt": "2026-04-13T09:30:00.000Z",
+  "rendererFormatVersion": "v29",
+  "captionEngineV2": true,
+  "pipelineStage": "assemble",
+  "research": {
+    "topic": "B0 vault round-trip — piece two",
+    "sources": [],
+    "synthesis": ""
+  },
+  "ideation": {
+    "angles": [],
+    "selectedAngleId": null
+  },
+  "brief": {
+    "targetDurationSec": 15,
+    "primaryPlatform": "instagram",
+    "pillarId": "jeweler-insights",
+    "audienceNote": "",
+    "toneNote": ""
+  },
+  "hook": {
+    "templateId": "",
+    "text": "",
+    "score": 0,
+    "scoreReady": false
+  },
+  "script": {
+    "lines": [],
+    "totalDurationSec": 0
+  },
+  "storyboard": {
+    "scenes": [
+      {
+        "id": "s1",
+        "index": 0,
+        "treatment": "talking_head",
+        "voice": "One scene, master footage only.",
+        "visualBrief": "Plain talking-head shot.",
+        "durationSec": 8,
+        "outTransition": null,
+        "assetKind": "talking_head",
+        "composition": "solo",
+        "primary": {
+          "kind": "master_video"
+        }
+      }
+    ]
+  },
+  "masterFootage": {
+    "fileRef": "piece_b0_test_two/master",
+    "durationSec": 8
+  },
+  "label": "B0 round-trip piece two",
+  "sfx": []
+}

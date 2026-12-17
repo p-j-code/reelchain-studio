@@ -1,0 +1,102 @@
+/* Fonts: load before tokens so font-display:swap kicks in early.
+ *
+ * v0.30 Phase 4 — Bug A fix. The parent app's @import is the source
+ * of truth for "which Google Fonts the parent DOM can render."
+ * CaptionOverlay renders in the parent DOM (it sits in
+ * <div id="export-caption-layer"> OUTSIDE the iframe), so any font
+ * picked via Caption Studio that isn't loaded here falls back to a
+ * generic system font in BOTH the live preview and the exported
+ * video (since the exporter rasterizes the same React layer).
+ *
+ * MUST stay in sync with FONT_OPTIONS in
+ * packages/shared/src/data/fontOptions.js. Adding a font to
+ * FONT_OPTIONS without adding it here causes CaptionOverlay to fall
+ * back to system fonts in the parent DOM — see the diagnostic
+ * console.warn wired through CaptionOverlay.tsx for runtime
+ * detection. Tradeoff: ~30KB extra CSS plus the woff2 files for
+ * each used family fetched lazily. The browser only downloads
+ * weight/style combos actually applied via `font-family` +
+ * `font-weight` + `font-style`, so unused families don't cost bytes;
+ * they're just listed in the CSS. See CHANGELOG-v0.30.0-phase4.md.
+ *
+ * Family list ordered alphabetically (Google Fonts CSS2 requires
+ * alphabetical `family=` ordering or it returns 400). Weight axes
+ * mirror what each family's `googleFont` field declares in
+ * fontOptions.js, broadened where the parent DOM needs additional
+ * weights for theme tokens that aren't reachable through caption
+ * presets but might be reached via in-app overrides.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Fraunces:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&family=Space+Grotesk:wght@500;700&display=swap");
+
+@import "./tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-bone text-ink font-sans antialiased;
+    /* Subtle paper-grain texture — keeps the background from feeling
+     * flat-screen pristine. SVG noise is small and lossless when
+     * inlined like this. */
+    background-image:
+      radial-gradient(
+        circle at 1px 1px,
+        rgba(10, 10, 10, 0.04) 1px,
+        transparent 0
+      );
+    background-size: 24px 24px;
+  }
+
+  /* Display + editorial type rules pulled into base so we don't have
+   * to remember utility classes everywhere. */
+  h1,
+  h2 {
+    @apply font-display tracking-tight uppercase;
+    letter-spacing: -0.01em;
+  }
+
+  /* Selection styling — small detail, big effect. */
+  ::selection {
+    background: var(--gold);
+    color: var(--ink);
+  }
+}
+
+@layer components {
+  /* Big editorial label — used above section titles, à la magazine. */
+  .label-eyebrow {
+    @apply font-editorial italic text-sm tracking-wider;
+    color: var(--gold-deep);
+  }
+
+  /* Hard-shadow card — the base atom of the design system. */
+  .card-hard {
+    @apply bg-bone border-2 border-ink rounded-none p-6;
+    box-shadow: var(--shadow-hard);
+  }
+
+  /* Slam-button: matches the design system's bold-press aesthetic. */
+  .btn-slam {
+    @apply inline-flex items-center justify-center font-display uppercase tracking-wide;
+    @apply px-6 py-3 border-2 border-ink rounded-none;
+    @apply transition-transform duration-200;
+    transition-timing-function: cubic-bezier(0.25, 1.6, 0.5, 1);
+    box-shadow: var(--shadow-hard-sm);
+  }
+  .btn-slam:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  .btn-slam:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+}

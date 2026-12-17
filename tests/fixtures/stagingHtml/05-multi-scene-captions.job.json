@@ -1,0 +1,27 @@
+{
+  "reelId": "fixture-05-multi-scene-captions",
+  "durationSec": 20,
+  "fps": 30,
+  "masterVideoUrl": "/tmp/fake-master.mp4",
+  "assetManifest": [],
+  "assetUploadPaths": [],
+  "polaroidPathMap": {},
+  "captionBake": {
+    "css": "/* caption keyframes */\n@keyframes rcCaptionReveal { from { opacity: 0 } to { opacity: 1 } }\n.rc-caption-bake { position: absolute; bottom: 10%; left: 0; right: 0; text-align: center; }\n.rc-caption-bake .word { display: inline-block; opacity: 0; animation: rcCaptionReveal 0.2s forwards; }\n",
+    "scenes": [
+      { "sceneIndex": 1, "html": "<div class=\"rc-caption-bake\" data-scene-index=\"1\"><span class=\"word\" style=\"animation-delay:0.0s\">Hello</span> <span class=\"word\" style=\"animation-delay:0.3s\">world</span></div>" },
+      { "sceneIndex": 2, "html": "<div class=\"rc-caption-bake\" data-scene-index=\"2\"><span class=\"word\" style=\"animation-delay:0.0s\">Second</span> <span class=\"word\" style=\"animation-delay:0.4s\">scene</span></div>" },
+      { "sceneIndex": 3, "html": "<div class=\"rc-caption-bake\" data-scene-index=\"3\"><span class=\"word\" style=\"animation-delay:0.0s\">Three</span></div>" },
+      { "sceneIndex": 4, "html": "<div class=\"rc-caption-bake\" data-scene-index=\"4\"><span class=\"word\" style=\"animation-delay:0.0s\">Four</span> <span class=\"word\" style=\"animation-delay:0.2s\">words</span> <span class=\"word\" style=\"animation-delay:0.4s\">here</span> <span class=\"word\" style=\"animation-delay:0.6s\">now</span></div>" },
+      { "sceneIndex": 5, "html": "<div class=\"rc-caption-bake\" data-scene-index=\"5\"><span class=\"word\" style=\"animation-delay:0.0s\">Final</span></div>" }
+    ],
+    "runtimeScript": "(function(){ try { var els = document.querySelectorAll('.rc-caption-bake'); console.log('rc-caption-runtime: found', els.length, 'caption blocks'); } catch (e) {} })();"
+  },
+  "scenesMeta": [
+    { "index": 1, "startSec": 0, "endSec": 4 },
+    { "index": 2, "startSec": 4, "endSec": 8 },
+    { "index": 3, "startSec": 8, "endSec": 12 },
+    { "index": 4, "startSec": 12, "endSec": 16 },
+    { "index": 5, "startSec": 16, "endSec": 20 }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "metaSchemaVersion": 1,
+  "firstSyncedAt": "2026-04-14T14:10:00.000Z",
+  "lastSyncedAt": "2026-04-14T14:10:00.000Z",
+  "assetSha256s": {
+    "master.mp4": "687018220c26db8a2fb6f5201ab0edfc7bc5064bb6ec0f7a8c431638ca627ab0",
+    "scene-s1-primary.jpg": "7790f200b299debc48da1396656d161096ac2d9297b4b3b329096a93fa55b3c1",
+    "scene-s2-secondary.jpg": "7790f200b299debc48da1396656d161096ac2d9297b4b3b329096a93fa55b3c1"
+  }
+}

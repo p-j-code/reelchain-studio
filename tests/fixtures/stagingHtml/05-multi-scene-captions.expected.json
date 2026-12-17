@@ -1,0 +1,63 @@
+{
+  "outputParseable": true,
+  "headPresent": true,
+  "bodyPresent": true,
+  "masterImg": {
+    "exists": true,
+    "classesIncludeMasterFrame": true,
+    "dataAttrs": [
+      "data-reelchain-master-img"
+    ],
+    "srcAttrPresent": false,
+    "srcAttrValue": null
+  },
+  "masterVideo": {
+    "exists": false
+  },
+  "masterClones": {
+    "count": 1
+  },
+  "unrewrittenFootageClones": 0,
+  "assetImagePanes": {
+    "count": 0,
+    "srcs": []
+  },
+  "captionStyle": {
+    "presentInHead": true
+  },
+  "captionScenes": [
+    {
+      "sceneIndex": 1,
+      "sceneSectionFound": true,
+      "captionBakeDescendantPresent": true
+    },
+    {
+      "sceneIndex": 2,
+      "sceneSectionFound": true,
+      "captionBakeDescendantPresent": true
+    },
+    {
+      "sceneIndex": 3,
+      "sceneSectionFound": true,
+      "captionBakeDescendantPresent": true
+    },
+    {
+      "sceneIndex": 4,
+      "sceneSectionFound": true,
+      "captionBakeDescendantPresent": true
+    },
+    {
+      "sceneIndex": 5,
+      "sceneSectionFound": true,
+      "captionBakeDescendantPresent": true
+    }
+  ],
+  "captionRuntimeScript": {
+    "count": 1
+  },
+  "polaroidRewrites": {
+    "blobKeysRemaining": 0,
+    "stagedUrlsPresent": 0,
+    "totalKeys": 0
+  }
+}

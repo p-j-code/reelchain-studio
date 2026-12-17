@@ -1,0 +1,13 @@
+{
+  "reelId": "fixture-08-no-master-no-panes",
+  "durationSec": 8,
+  "fps": 30,
+  "assetManifest": [],
+  "assetUploadPaths": [],
+  "polaroidPathMap": {},
+  "captionBake": null,
+  "scenesMeta": [
+    { "index": 1, "startSec": 0, "endSec": 4 },
+    { "index": 2, "startSec": 4, "endSec": 8 }
+  ]
+}

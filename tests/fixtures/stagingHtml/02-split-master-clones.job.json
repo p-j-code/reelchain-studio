@@ -1,0 +1,13 @@
+{
+  "reelId": "fixture-02-split-master-clones",
+  "durationSec": 8,
+  "fps": 30,
+  "masterVideoUrl": "/tmp/fake-master.mp4",
+  "assetManifest": [],
+  "assetUploadPaths": [],
+  "polaroidPathMap": {},
+  "captionBake": null,
+  "scenesMeta": [
+    { "index": 1, "startSec": 0, "endSec": 8 }
+  ]
+}

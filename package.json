@@ -1,0 +1,44 @@
+{
+  "name": "reelchain",
+  "version": "0.38.0",
+  "private": true,
+  "description": "Plan, script, storyboard and assemble short-form video in one guided, local-first workspace.",
+  "license": "MIT",
+  "author": "Prem Jethwa",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/p-j-code/reelchain-studio.git"
+  },
+  "homepage": "https://github.com/p-j-code/reelchain-studio#readme",
+  "bugs": {
+    "url": "https://github.com/p-j-code/reelchain-studio/issues"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "concurrently --kill-others-on-fail --names \"WEB,API\" --prefix-colors \"cyan,magenta\" \"npm run dev:web\" \"npm run dev:api\"",
+    "dev:web": "npm run dev --workspace=@reelchain/web",
+    "dev:api": "npm run dev --workspace=@reelchain/api",
+    "dev:export-worker": "npm run dev --workspace=@reelchain/export-worker",
+    "build": "npm run build --workspace=@reelchain/web",
+    "build:export-worker": "npm run build --workspace=@reelchain/export-worker",
+    "docker:export-worker": "cd apps/export-worker && npm run build && docker build -t reelchain-export-worker:0.31 .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "release": "node scripts/release.mjs",
+    "test": "node scripts/run-smoke.mjs",
+    "test:all": "node scripts/run-smoke.mjs --all"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "jsdom": "^29.1.1",
+    "puppeteer-core": "^24.43.0"
+  }
+}

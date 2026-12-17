@@ -1,0 +1,41 @@
+{
+  "vaultSchemaVersion": 1,
+  "createdAt": "2026-04-14T14:10:00.000Z",
+  "lastSyncedAt": "2026-04-14T14:10:00.000Z",
+  "client": {
+    "appVersion": "0.33.0",
+    "rendererDefaultFormatVersion": "v29",
+    "piecesStoreVersion": 9,
+    "aiAnimationsStoreVersion": 1
+  },
+  "pieces": [
+    {
+      "id": "piece_b0_test_one",
+      "title": "B0 round-trip piece one",
+      "rendererFormatVersion": "v29",
+      "lastModified": "2026-04-14T14:08:00.000Z",
+      "sceneCount": 2,
+      "assetCount": 3,
+      "pieceJsonSha256": "b7e611a501d5c470f9b2bbacf0af19e17ba683bef16b6234e19ce43ecdd40418",
+      "referencedAiAnimationIds": ["ai_b0test1234ab"]
+    },
+    {
+      "id": "piece_b0_test_two",
+      "title": "B0 round-trip piece two",
+      "rendererFormatVersion": "v29",
+      "lastModified": "2026-04-13T09:30:00.000Z",
+      "sceneCount": 1,
+      "assetCount": 1,
+      "pieceJsonSha256": "5cbdeec72b40a69144cca5e58682f31f3e315d3b07d58a2bf8fb584e81d0c9c7",
+      "referencedAiAnimationIds": []
+    }
+  ],
+  "aiAnimations": [
+    {
+      "id": "ai_b0test1234ab",
+      "label": "B0 stat trio",
+      "jsonSha256": "76b6e69bdca953f01fa41f43245e0e4fea4e9137ee78d7c512d35cf2cad81aea",
+      "referencedByPieces": ["piece_b0_test_one"]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "outputParseable": true,
+  "headPresent": true,
+  "bodyPresent": true,
+  "masterImg": {
+    "exists": true,
+    "classesIncludeMasterFrame": true,
+    "dataAttrs": [
+      "data-reelchain-master-img"
+    ],
+    "srcAttrPresent": false,
+    "srcAttrValue": null
+  },
+  "masterVideo": {
+    "exists": false
+  },
+  "masterClones": {
+    "count": 1
+  },
+  "unrewrittenFootageClones": 0,
+  "assetImagePanes": {
+    "count": 3,
+    "srcs": [
+      "./assets/scene-1-primary.jpg",
+      "./assets/scene-2-primary.png",
+      "./assets/scene-2-secondary.webp"
+    ]
+  },
+  "captionStyle": {
+    "presentInHead": false
+  },
+  "captionScenes": [],
+  "captionRuntimeScript": {
+    "count": 0
+  },
+  "polaroidRewrites": {
+    "blobKeysRemaining": 0,
+    "stagedUrlsPresent": 0,
+    "totalKeys": 0
+  }
+}

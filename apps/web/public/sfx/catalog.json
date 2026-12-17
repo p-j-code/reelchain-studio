@@ -1,0 +1,12 @@
+[
+  { "id": "whoosh-1", "label": "Whoosh", "filename": "whoosh-1.mp3", "durationMs": 550 },
+  { "id": "click-1", "label": "Click", "filename": "click-1.mp3", "durationMs": 50 },
+  { "id": "chime-1", "label": "Chime", "filename": "chime-1.mp3", "durationMs": 850 },
+  { "id": "impact-1", "label": "Impact", "filename": "impact-1.mp3", "durationMs": 400 },
+  { "id": "pop-1", "label": "Pop", "filename": "pop-1.mp3", "durationMs": 130 },
+  { "id": "swipe-1", "label": "Swipe", "filename": "swipe-1.mp3", "durationMs": 300 },
+  { "id": "notification-1", "label": "Notification", "filename": "notification-1.mp3", "durationMs": 560 },
+  { "id": "swoosh-1", "label": "Transition swoosh", "filename": "swoosh-1.mp3", "durationMs": 650 },
+  { "id": "success-1", "label": "Success", "filename": "success-1.mp3", "durationMs": 500 },
+  { "id": "error-1", "label": "Error", "filename": "error-1.mp3", "durationMs": 540 }
+]

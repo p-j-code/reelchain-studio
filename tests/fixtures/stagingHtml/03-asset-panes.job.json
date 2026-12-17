@@ -1,0 +1,22 @@
+{
+  "reelId": "fixture-03-asset-panes",
+  "durationSec": 10,
+  "fps": 30,
+  "masterVideoUrl": "/tmp/fake-master.mp4",
+  "assetManifest": [
+    { "uploadIndex": 0, "stagePath": "./assets/scene-1-primary.jpg", "kind": "ai_image" },
+    { "uploadIndex": 1, "stagePath": "./assets/scene-2-primary.png", "kind": "stock_image" },
+    { "uploadIndex": 2, "stagePath": "./assets/scene-2-secondary.webp", "kind": "ai_image" }
+  ],
+  "assetUploadPaths": [
+    "/tmp/fake-asset-0.jpg",
+    "/tmp/fake-asset-1.png",
+    "/tmp/fake-asset-2.webp"
+  ],
+  "polaroidPathMap": {},
+  "captionBake": null,
+  "scenesMeta": [
+    { "index": 1, "startSec": 0, "endSec": 5 },
+    { "index": 2, "startSec": 5, "endSec": 10 }
+  ]
+}
