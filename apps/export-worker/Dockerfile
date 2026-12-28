@@ -1,6 +1,6 @@
 # Microsoft Playwright base image ships Chromium + Chrome channel + all deps.
 # We add ffmpeg for muxing PNG frames + master audio to MP4.
-FROM mcr.microsoft.com/playwright:v1.49.0-jammy
+FROM mcr.microsoft.com/playwright:v1.66.1-jammy
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ffmpeg tini \
