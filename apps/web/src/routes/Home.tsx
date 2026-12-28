@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import { sortPiecesByRecency, usePieceStore } from "../store/piece.ts";
 import { useProfileStore } from "../store/profile.ts";
 import { PieceCard } from "../components/ui/PieceCard.tsx";
+import { SampleReelButton } from "../components/ui/SampleReelButton.tsx";
 
 export function HomeRoute() {
   const navigate = useNavigate();
@@ -57,7 +58,7 @@ export function HomeRoute() {
             a printable shot list of copy-pasteable AI prompts. Then go shoot.
           </p>
 
-          <div className="mt-10 flex flex-col sm:flex-row gap-4">
+          <div className="mt-10 flex flex-col sm:flex-row sm:flex-wrap gap-4">
             {hasPieces && continueHref ? (
               <>
                 <Link to={continueHref} className="btn-slam bg-ink text-bone">
@@ -78,6 +79,7 @@ export function HomeRoute() {
                 {isProfileSetUp ? "+ New idea" : "+ Start — set up & go"}
               </button>
             )}
+            <SampleReelButton />
             <Link to="/profile" className="btn-slam bg-bone text-ink">
               {isProfileSetUp ? "Edit profile" : "Profile"}
             </Link>

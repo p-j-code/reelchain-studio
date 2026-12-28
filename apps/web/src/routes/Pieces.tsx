@@ -17,6 +17,7 @@ import type { PipelineStage } from "@reelchain/shared";
 import { sortPiecesByRecency, usePieceStore } from "../store/piece.ts";
 import { useProfileStore } from "../store/profile.ts";
 import { PieceCard } from "../components/ui/PieceCard.tsx";
+import { SampleReelButton } from "../components/ui/SampleReelButton.tsx";
 
 type StageFilter = "all" | PipelineStage;
 
@@ -195,6 +196,7 @@ function EmptyState({
         <button onClick={onStart} className="btn-slam bg-ink text-bone">
           {isProfileSetUp ? "+ Start your first reel" : "+ Set up & start"}
         </button>
+        <SampleReelButton />
         {!isProfileSetUp ? (
           <Link to="/profile" className="btn-slam bg-bone text-ink">
             Profile

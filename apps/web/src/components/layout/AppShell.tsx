@@ -181,6 +181,54 @@ function Header() {
         : displayNameText.slice(0, 20) + "..."
       : displayNameText;
 
+  // The links don't fit next to the logo on a phone, so below `sm` they
+  // move into a menu that closes when you pick one, press Escape or go
+  // to another page.
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => setMenuOpen(false), [pathname]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  const links = [
+    { to: "/pieces", label: "Reels", count: piecesCount },
+    { to: "/profile", label: "Profile" },
+    { to: "/settings/keys", label: "AI Setup" },
+    // v0.32 Phase A7 — Library nav link. Feature-flag gated; the route
+    // itself also redirects when the flag is off (defence in depth for
+    // direct URL access). The "AI" prefix is intentional: parallels
+    // "AI Setup" so users can see both AI-related surfaces at a glance.
+    ...(FEATURE_FLAGS.AI_ANIMATIONS
+      ? [{ to: "/settings/ai-animations", label: "AI Library" }]
+      : []),
+  ];
+  const renderLink = (link: (typeof links)[number], extra = "") => (
+    <NavLink
+      key={link.to}
+      to={link.to}
+      onClick={() => setMenuOpen(false)}
+      className={({ isActive }) =>
+        [
+          "font-display uppercase text-sm tracking-wide transition-colors whitespace-nowrap",
+          isActive ? "text-gold-deep" : "hover:text-gold-deep",
+          extra,
+        ].join(" ")
+      }
+    >
+      {link.label}
+      {link.count ? (
+        <span className="font-mono text-xs text-ink/40 ml-1">
+          ({link.count})
+        </span>
+      ) : null}
+    </NavLink>
+  );
+
   return (
     <header className="border-b-2 border-ink bg-bone sticky top-0 z-10 backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-4">
@@ -188,7 +236,7 @@ function Header() {
           <span className="font-display text-3xl tracking-tight whitespace-nowrap">
             REEL<span className="text-gold">CHAIN</span>
           </span>
-          <span className="font-editorial italic text-xs text-gold-deep mt-1 hidden sm:inline truncate">
+          <span className="font-editorial italic text-xs text-gold-deep mt-1 hidden md:inline truncate">
             production OS for Indian creators
           </span>
         </Link>
@@ -206,64 +254,29 @@ function Header() {
               </span>
             </span>
           ) : null}
-          <NavLink
-            to="/pieces"
-            className={({ isActive }) =>
-              [
-                "font-display uppercase text-sm tracking-wide transition-colors whitespace-nowrap",
-                isActive ? "text-gold-deep" : "hover:text-gold-deep",
-              ].join(" ")
-            }
+          <nav aria-label="Main" className="hidden sm:flex items-center gap-6">
+            {links.map((link) => renderLink(link))}
+          </nav>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-controls="phone-menu"
+            className="sm:hidden min-h-[44px] border-2 border-ink px-4 font-display uppercase text-sm tracking-wide"
           >
-            Reels
-            {piecesCount > 0 ? (
-              <span className="font-mono text-xs text-ink/40 ml-1">
-                ({piecesCount})
-              </span>
-            ) : null}
-          </NavLink>
-          <NavLink
-            to="/profile"
-            className={({ isActive }) =>
-              [
-                "font-display uppercase text-sm tracking-wide transition-colors whitespace-nowrap",
-                isActive ? "text-gold-deep" : "hover:text-gold-deep",
-              ].join(" ")
-            }
-          >
-            Profile
-          </NavLink>
-          <NavLink
-            to="/settings/keys"
-            className={({ isActive }) =>
-              [
-                "font-display uppercase text-sm tracking-wide transition-colors whitespace-nowrap",
-                isActive ? "text-gold-deep" : "hover:text-gold-deep",
-              ].join(" ")
-            }
-          >
-            AI Setup
-          </NavLink>
-          {/* v0.32 Phase A7 — Library nav link. Feature-flag gated;
-              the route itself also redirects when the flag is off
-              (defence in depth for direct URL access). The "AI"
-              prefix is intentional: parallels "AI Setup" so users
-              can see both AI-related surfaces at a glance. */}
-          {FEATURE_FLAGS.AI_ANIMATIONS ? (
-            <NavLink
-              to="/settings/ai-animations"
-              className={({ isActive }) =>
-                [
-                  "font-display uppercase text-sm tracking-wide transition-colors whitespace-nowrap",
-                  isActive ? "text-gold-deep" : "hover:text-gold-deep",
-                ].join(" ")
-              }
-            >
-              AI Library
-            </NavLink>
-          ) : null}
+            {menuOpen ? "Close" : "Menu"}
+          </button>
         </div>
       </div>
+      {menuOpen ? (
+        <nav
+          id="phone-menu"
+          aria-label="Main"
+          className="sm:hidden border-t-2 border-ink bg-bone px-6 py-2 flex flex-col"
+        >
+          {links.map((link) => renderLink(link, "py-3"))}
+        </nav>
+      ) : null}
     </header>
   );
 }
@@ -273,8 +286,8 @@ function Footer() {
     <footer className="border-t-2 border-ink bg-ink text-bone mt-auto">
       <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="font-editorial italic text-sm">
-          v0.7.0 · in-app reel preview · WebM export · plan-shoot-ship in one
-          tab
+          Plan, preview and export a reel in one tab. Your work stays in this
+          browser.
         </div>
         <div className="flex items-center gap-4">
           {/* v0.36 Phase B2 — Folder sync status. Self-hides on

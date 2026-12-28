@@ -46,8 +46,8 @@
 // other; everything flows through the parent or through the shared
 // Zustand store.
 
-import { useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import type { ReelPreviewHandle } from "../components/ui/ReelPreview.tsx";
 import { Card } from "../components/ui/Card.tsx";
 import { usePieceStore } from "../store/piece.ts";
@@ -96,6 +96,19 @@ export function AssembleStep() {
     exportFrameTimeRef: exportProgress.exportFrameTimeRef,
   });
   useBakedReelHtml();
+
+  // "#preview" in the address opens the page at the reel itself, below the
+  // planning panels. The short wait lets those panels take their final height.
+  const { hash } = useLocation();
+  const previewCardRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (hash !== "#preview") return;
+    const timer = setTimeout(
+      () => previewCardRef.current?.scrollIntoView({ block: "start" }),
+      400,
+    );
+    return () => clearTimeout(timer);
+  }, [hash, pieceId]);
 
   // v0.19 — Preserve the no-scenes early return verbatim from L1576–1597.
   // The CTA goes to Step 06 (Storyboard) so the user can plan scenes.
@@ -162,6 +175,7 @@ export function AssembleStep() {
       <GenerateReelPanel promptCardRef={promptCardRef} />
       <OutputPanel promptCardRef={promptCardRef} />
 
+      <div ref={previewCardRef} className="scroll-mt-24">
       <Card eyebrow="Preview & export">
         <p className="font-editorial italic text-sm text-ink/70 mb-4">
           Watch the assembled reel play right here, then export it as a video
@@ -176,6 +190,7 @@ export function AssembleStep() {
         />
         <CaptionGenerationSection />
       </Card>
+      </div>
 
       <ScenePreviewJsonDetails />
     </div>

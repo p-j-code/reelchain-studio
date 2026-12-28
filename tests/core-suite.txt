@@ -8,6 +8,7 @@ bakeCaptionCssEscaping.smoke.mjs
 canvasFallbackScale.smoke.mjs
 captionGeneration.smoke.mjs
 captionScaleMigration.smoke.mjs
+captionTiming.smoke.mjs
 cssTemplateLiterals.smoke.mjs
 diffTranscripts.smoke.mjs
 exportWorkerCleanup.smoke.mjs
@@ -27,6 +28,7 @@ pieceMigrationV10.smoke.mjs
 pipReadability.smoke.mjs
 previewMasterTiming.smoke.mjs
 quickStart.smoke.mjs
+sampleReel.smoke.mjs
 scheduledBackup.smoke.mjs
 sfxAudioFidelity.smoke.mjs
 sfxExportMix.smoke.mjs
