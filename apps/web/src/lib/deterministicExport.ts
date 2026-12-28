@@ -330,6 +330,7 @@
 // the chosen frame's logical time.
 
 import { toSvg } from "html-to-image";
+import { activeCaptionIndex } from "./activeCaption.ts";
 // v0.25.24 — Phase 3b. Canvas-side renderers for the eight CSS
 // animations in cssAnimationLibrary. Imported so taint-mode exports
 // don't lose their CSS animations to a black-pane fallback. See
@@ -1169,22 +1170,14 @@ export async function exportReelDeterministic(
     const computeOverlaySignature = (tSec: number): string => {
       if (!captionRendering?.track) return "none";
       const blocks = captionRendering.track.blocks;
-      for (let bi = 0; bi < blocks.length; bi++) {
-        const block = blocks[bi];
-        if (!block) continue;
-        const first = block.words[0];
-        const last = block.words[block.words.length - 1];
-        if (!first || !last) continue;
-        if (tSec >= first.startSec && tSec <= last.endSec + 2) {
-          let revealed = 0;
-          for (const w of block.words) {
-            if (tSec >= w.startSec) revealed++;
-            else break;
-          }
-          return `${bi}:${revealed}`;
-        }
+      const bi = activeCaptionIndex(blocks, tSec);
+      if (bi < 0) return "none";
+      let revealed = 0;
+      for (const w of blocks[bi].words) {
+        if (tSec >= w.startSec) revealed++;
+        else break;
       }
-      return "none";
+      return `${bi}:${revealed}`;
     };
 
     // v0.25.25 — Phase 3c #6/#7. Diagnostic accumulators. Per-phase

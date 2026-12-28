@@ -3128,7 +3128,9 @@ export const genericCookbookFallback: AnimationRenderer = (
   // present in the source piece.
 
   // Eyebrow: small italic accent above the headline.
-  const eyebrow = pickStringProp(props, "tag", "eyebrow", "kicker");
+  const eyebrow =
+    pickStringProp(props, "tag", "eyebrow", "kicker") ||
+    pickStringProp(props, "tab");
   // Headline: medium display heading. Includes "quote" so quote
   // cards render their main text in this tier (no separate hero).
   const headline = pickStringProp(
@@ -3164,13 +3166,20 @@ export const genericCookbookFallback: AnimationRenderer = (
   );
   const role = pickStringProp(props, "attrRole", "role");
   // List items: zstack, timeline, bullet-list cards.
-  const items = pickStringListProp(
+  const listed = pickStringListProp(
     props,
     "items",
     "rows",
     "events",
     "bullets",
   );
+  // The bullet cards store each point in its own prop instead of a list.
+  const items =
+    listed.length > 0
+      ? listed
+      : ["bullet1", "bullet2", "bullet3"]
+          .map((key) => pickStringProp(props, key))
+          .filter(Boolean);
 
   // ── Entrance animation ────────────────────────────────────────
   //

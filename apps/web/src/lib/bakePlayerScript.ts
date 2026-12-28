@@ -130,7 +130,10 @@ import { computeFittedSceneTimeline, type Scene } from "@reelchain/shared";
 //      causing the overlay to start going black before the short fitted
 //      scene finished. Now clamps to floor(durationSec * 1000) for the
 //      terminal case — the full fitted scene duration is the correct bound.
-export const PLAYER_SCRIPT_VERSION = 10;
+// v11 — Copies of the master video in split / picture-in-picture / overlay
+//      scenes jump to the master's position when their scene starts. They
+//      used to resume from where they were last paused.
+export const PLAYER_SCRIPT_VERSION = 11;
 const VERSION_MARKER = `/*!rcplayer:v${PLAYER_SCRIPT_VERSION}*/`;
 
 /**
@@ -404,12 +407,12 @@ function buildCanonicalScript(
       });
       paneVideos.forEach(function (v) {
         if (n === activeIdx) {
-          // Newly-active: reset non-clones to start. Clones get
-          // synced to master.currentTime in the seeked/timeupdate
-          // handlers below — don't double-write here.
-          if (!isMasterClone(v)) {
-            try { v.currentTime = 0; } catch (_e) {}
-          }
+          // Newly-active: reset non-clones to start. Clones were paused
+          // while their scene was off screen, so bring them level with
+          // the master; otherwise the picture runs behind the sound.
+          try {
+            v.currentTime = isMasterClone(v) ? master.currentTime : 0;
+          } catch (_e) {}
           syncPanePlayState(v);
         } else {
           // Inactive: pause unconditionally. Don't reset

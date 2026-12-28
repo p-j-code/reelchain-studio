@@ -24,6 +24,7 @@
 import {
   buildCaptionTrackFromScript,
   buildCaptionTrackFromTranscript,
+  captionFromVoice,
   fitScenesToDuration,
   makeStoragePathContext,
   renderPieceHtml,
@@ -192,7 +193,7 @@ export function buildLocalCaptionTrack(
         typeof original?.captionText === "string" &&
         original.captionText.length > 0
           ? original.captionText
-          : (original?.voice ?? "").slice(0, 60),
+          : captionFromVoice(original?.voice),
     };
   });
 

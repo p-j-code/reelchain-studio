@@ -52,6 +52,7 @@
 // the storyboard order stays gap-free. The id stays the same; only
 // the index changes.
 
+import { captionFromVoice } from "./captionFromVoice.js";
 import { generateSceneId } from "./sceneId.js";
 
 /**
@@ -83,7 +84,7 @@ function makeFreshSceneFromSegment(segment, index, reusedId) {
     visualBrief: "",
     durationSec,
     assetKind: "talking_head",
-    captionText: (segment.text ?? "").slice(0, 60),
+    captionText: captionFromVoice(segment.text),
     composition: "solo",
     primary: { kind: "master_video" },
   });

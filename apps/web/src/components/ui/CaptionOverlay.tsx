@@ -75,6 +75,7 @@
 //   applies to every scene.
 
 import { useEffect, useMemo, useState } from "react";
+import { activeCaptionIndex } from "../../lib/activeCaption.ts";
 import type { CaptionTrack, CaptionTemplate, CaptionBlock } from "@reelchain/shared";
 // v0.27.6c — extracted pane-resolver helper. The smoke imports it
 // independently to lock the lower_third / pip_badge / card-id
@@ -121,23 +122,15 @@ export function CaptionOverlay({
   themeCaptionText,
   iframeRef,
 }: CaptionOverlayProps) {
-  // Find the active block: any block whose first-word start ≤ now ≤
-  // last-word end + 2s lingering buffer. Same window the v0.12 overlay
-  // used so timing feel is preserved across the rewrite.
+  // Find the active block: first-word start ≤ now ≤ last-word end + 2s
+  // lingering buffer, newest block first. See lib/activeCaption.ts.
   const activeBlock = useMemo(() => {
     if (!captionTrack || !captionTrack.blocks) return null;
-    for (const block of captionTrack.blocks) {
-      const firstWord = block.words[0];
-      const lastWord = block.words[block.words.length - 1];
-      if (!firstWord || !lastWord) continue;
-      if (
-        currentTimeSec >= firstWord.startSec &&
-        currentTimeSec <= lastWord.endSec + 2
-      ) {
-        return block;
-      }
-    }
-    return null;
+    return (
+      captionTrack.blocks[
+        activeCaptionIndex(captionTrack.blocks, currentTimeSec)
+      ] ?? null
+    );
   }, [captionTrack, currentTimeSec]);
 
   // v0.25.16 — Pane-rect override for caption-card-bg / letterbox-text-bg.

@@ -357,9 +357,9 @@ check("deterministicExport.ts exports the helpers for testability", () => {
 check("bakePlayerScript.ts exposes window.__reelchainScenes", () => {
   assert.ok(/window\.__reelchainScenes = SCENES;/.test(playerSrc));
 });
-check("bakePlayerScript.ts bumped PLAYER_SCRIPT_VERSION to 10", () => {
+check("bakePlayerScript.ts PLAYER_SCRIPT_VERSION is 10 or later", () => {
   assert.ok(
-    /PLAYER_SCRIPT_VERSION = 10/.test(playerSrc),
+    Number(playerSrc.match(/PLAYER_SCRIPT_VERSION = (\d+)/)?.[1]) >= 10,
     "version not bumped to 10 — assembledReel caches won't pick up the terminal-fade clamp fix",
   );
 });
@@ -487,9 +487,9 @@ check("bakePlayerScript.ts fix-r2-2: terminal fade clamps to durationSec * 1000"
     "bakePlayerScript.ts missing terminal-fade clamp (durationSec * 1000)",
   );
 });
-check("bakePlayerScript.ts bumped PLAYER_SCRIPT_VERSION to 10", () => {
+check("bakePlayerScript.ts PLAYER_SCRIPT_VERSION is 10 or later", () => {
   assert.ok(
-    /PLAYER_SCRIPT_VERSION = 10/.test(playerSrc),
+    Number(playerSrc.match(/PLAYER_SCRIPT_VERSION = (\d+)/)?.[1]) >= 10,
     "version not bumped to 10 — cached assembledReel will keep using the old clamp",
   );
 });

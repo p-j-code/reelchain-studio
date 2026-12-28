@@ -257,6 +257,7 @@ export {
 export {
   fitScenesToDuration,
 } from "./utils/fitScenesToDuration.js";
+export { captionFromVoice } from "./utils/captionFromVoice.js";
 
 export {
   computeFittedSceneTimeline,
