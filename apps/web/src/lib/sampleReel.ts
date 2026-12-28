@@ -17,15 +17,31 @@ const SAMPLE_REEL_URL = "/samples/pav-bhaji.zip";
 /** Where to send the visitor: the finished reel, scrolled to its preview. */
 export const SAMPLE_REEL_PATH = `/piece/${SAMPLE_REEL_ID}/assemble#preview`;
 
+/** Read the download piece by piece, so a slow connection can show progress. */
+async function download(url: string, onProgress?: (percent: number) => void): Promise<Blob> {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`The sample could not be downloaded (${response.status}).`);
+  const total = Number(response.headers.get("content-length"));
+  if (!response.body || !total) return response.blob();
+  const reader = response.body.getReader();
+  const chunks: BlobPart[] = [];
+  let received = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return new Blob(chunks, { type: "application/zip" });
+    chunks.push(value);
+    received += value.byteLength;
+    onProgress?.(Math.min(99, Math.floor((received / total) * 100)));
+  }
+}
+
 /** Put the sample into the library. Does nothing if it is already there, so
  *  opening it again never overwrites what the visitor changed. */
-export async function loadSampleReel(): Promise<void> {
+export async function loadSampleReel(onProgress?: (percent: number) => void): Promise<void> {
   const existing = usePieceStore.getState().pieces[SAMPLE_REEL_ID];
   if (existing && (await getBlob(`${SAMPLE_REEL_ID}/master`))) return;
 
-  const response = await fetch(SAMPLE_REEL_URL);
-  if (!response.ok) throw new Error(`The sample could not be downloaded (${response.status}).`);
-  const zip = await response.blob();
+  const zip = await download(SAMPLE_REEL_URL, onProgress);
 
   const local = {
     localPieces: usePieceStore.getState().pieces,

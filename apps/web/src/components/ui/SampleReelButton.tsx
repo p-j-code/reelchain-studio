@@ -8,11 +8,13 @@ import { loadSampleReel, SAMPLE_REEL_PATH } from "../../lib/sampleReel.ts";
 export function SampleReelButton() {
   const navigate = useNavigate();
   const [state, setState] = useState<"idle" | "loading" | "failed">("idle");
+  const [percent, setPercent] = useState(0);
 
   async function open() {
     setState("loading");
+    setPercent(0);
     try {
-      await loadSampleReel();
+      await loadSampleReel(setPercent);
       navigate(SAMPLE_REEL_PATH);
     } catch (err) {
       console.error("[sample reel]", err);
@@ -25,11 +27,10 @@ export function SampleReelButton() {
       type="button"
       onClick={open}
       disabled={state === "loading"}
-      aria-live="polite"
       className="btn-slam bg-gold text-ink disabled:opacity-70"
     >
       {state === "loading"
-        ? "Opening the sample…"
+        ? `Opening the sample… ${percent}%`
         : state === "failed"
           ? "Didn't open. Try again"
           : "▶ See a finished reel"}
