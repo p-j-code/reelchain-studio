@@ -2,6 +2,10 @@
 
 **Plan, script, storyboard and assemble short-form video in one guided workspace.**
 
+**[Try it live](https://reelchain-studio.premjethwa.workers.dev)**: no account needed. Click "See a
+finished reel" to open a complete sample, then export it as an MP4. Works best in Chrome on a
+computer.
+
 ReelChain takes a creator from "I have an idea" to a finished vertical reel:
 research a topic, pick an angle, shape the hook and script, plan scenes,
 add supporting visuals, then assemble, preview and export an MP4, all in
