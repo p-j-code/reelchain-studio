@@ -1,0 +1,12 @@
+{
+  // Hosts the web app as static files on Cloudflare. There is no server code:
+  // everything runs in the visitor's browser. Response headers are in
+  // apps/web/public/_headers.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "reelchain-studio",
+  "compatibility_date": "2026-12-28",
+  "assets": {
+    "directory": "./apps/web/dist",
+    "not_found_handling": "single-page-application"
+  }
+}

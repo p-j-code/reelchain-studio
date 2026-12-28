@@ -252,7 +252,8 @@ different libraries. Use the same URL every time, and keep backups.
 **The MP4 button is missing or disabled.** In-browser MP4 needs
 cross-origin isolation (the `Cross-Origin-Opener-Policy` and
 `Cross-Origin-Embedder-Policy` headers). The dev server sends them. If you
-host the web app yourself, copy the headers from `vercel.json`.
+host the web app yourself, copy the headers from `vercel.json` or
+`apps/web/public/_headers`.
 
 **Export is slow.** Export renders every frame, so a 60-second reel at 30
 fps is 1,800 frames. Keep the tab focused, close heavy tabs, or use the

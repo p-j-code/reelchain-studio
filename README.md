@@ -88,7 +88,8 @@ transcript.
 
 Out of the box, ReelChain exports **in the browser**: WebM, plus MP4 through
 ffmpeg.wasm. MP4 needs cross-origin isolation headers, which the dev server
-already sets. See `vercel.json` if you deploy the web app yourself.
+already sets. If you host the web app yourself, `vercel.json` (Vercel) and
+`wrangler.jsonc` with `apps/web/public/_headers` (Cloudflare) set them too.
 
 For long reels or 4K masters, run the optional **export worker**
 (`apps/export-worker`, Docker) and switch the app to it. Setup is in the

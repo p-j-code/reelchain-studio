@@ -18,6 +18,9 @@ interface ExportControlsProps {
   previewHandleRef: React.RefObject<ReelPreviewHandle | null>;
 }
 
+const WORKER_AVAILABLE =
+  import.meta.env.DEV || !!import.meta.env.VITE_EXPORT_WORKER_URL;
+
 export function ExportControls({
   exportProgress,
   previewHandleRef,
@@ -86,8 +89,9 @@ export function ExportControls({
               of the ?exporter=worker feature flag. Use this to
               visually A/B against the in-app "Download MP4" output
               while validating animation parity across the 18 v0.29
-              card types. */}
-          <Button
+              card types. A hosted copy has no worker unless one was
+              configured at build time, so the button stays hidden there. */}
+          {WORKER_AVAILABLE ? <Button
             variant="gold"
             onClick={() => void downloadReelViaWorker()}
             disabled={!hasMaster}
@@ -98,7 +102,7 @@ export function ExportControls({
             }
           >
             ⤓ MP4 via Worker (β)
-          </Button>
+          </Button> : null}
           {exportRecentlyDone ? (
             <span className="bg-ink text-bone px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest border-2 border-ink">
               ✓ Downloaded
