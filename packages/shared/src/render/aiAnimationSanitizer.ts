@@ -191,7 +191,7 @@ const SchemaShape = z
     props: z
       .object({
         schema: z.array(SchemaPropEntry).max(10),
-        default: z.record(z.unknown()),
+        default: z.record(z.string(), z.unknown()),
       })
       .strict(),
     html: z.string().max(5000),

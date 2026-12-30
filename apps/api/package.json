@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@hono/node-server": "^1.13.7",
+    "@hono/node-server": "~2.1.13",
     "@reelchain/shared": "*",
     "hono": "^4.6.10"
   },

@@ -39,6 +39,6 @@
   },
   "dependencies": {
     "jsdom": "^29.1.1",
-    "puppeteer-core": "^24.43.0"
+    "puppeteer-core": "^26.3.0"
   }
 }
